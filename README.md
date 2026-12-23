@@ -82,8 +82,10 @@ reset are supported; the lower plot shows the final landing position of each dro
 The project mode is bundled with a field downsampled from the 25 µm grid to 50 µm and
 is limited to the nominal geometry of this study.
 
-To publish the simulator live, enable **Settings → Pages → Build and deployment →
-GitHub Actions**; the `pages.yml` workflow deploys `simulators/` automatically.
+A live version is available at **<https://mardacpir.github.io/CIJ-EHD/>** (deployed
+from `simulators/` on every push by `.github/workflows/pages.yml`; to host it
+elsewhere, enable **Settings → Pages → Build and deployment → GitHub Actions** or
+serve the `simulators/` folder with any static web server).
 
 ## Model conventions and scope
 
@@ -214,7 +216,7 @@ sha256sum -c MANIFEST.sha256
 
 در مدل عمومی می‌توان ولتاژ، بار، سرعت، فاصله و طول صفحات، قطر جت، فرکانس، تعداد و کد قطره‌ها را تغییر داد. میدان آن از تقریب صفحات موازی می‌آید و با تغییر خواص، قطره‌ها و جرمشان بر اساس بقای حجم جت بازحساب می‌شوند. مدل پروژه از میدان تفاضل محدود آرشیوشده، قانون شیلر–ناومان و جمع بار کولنی با تصویر صفحات استفاده می‌کند. محدودهٔ هندسهٔ مدل پروژه به نقطهٔ کار پروژه محدود است. کنترل‌های پخش، مکث، بازگشت، تعیین زمان و بازنشانی پارامترها در دسترس‌اند. با حرکت دادن نوار زمان می‌توان خود مسیر را بررسی کرد. نمودار پایینی مکان نهایی هر قطره را نشان می‌دهد. میدان رنگی مدل پروژه بر شبکهٔ اصلی ۲۵ میکرومتری نمونه‌برداری و با فاصلهٔ ۵۰ میکرومتر در شبیه‌ساز بسته‌بندی شده است.
 
-برای انتشار زندهٔ شبیه‌ساز در گیت هاب، در «Settings → Pages» منبع ساخت را «GitHub Actions» قرار دهید تا کارگردان `pages.yml` پوشهٔ `simulators/` را منتشر کند.
+نسخهٔ زندهٔ شبیه‌ساز در نشانی **<https://mardacpir.github.io/CIJ-EHD/>** در دسترس است (با هر پوش، کارگردان `pages.yml` پوشهٔ `simulators/` را به‌طور خودکار منتشر می‌کند). برای میزبانی در جای دیگر، در «Settings → Pages» منبع ساخت را «GitHub Actions» قرار دهید یا پوشهٔ `simulators/` را با هر سرویس‌دهندهٔ استاتیک ارائه کنید.
 
 ## لایسنس و استناد
 
