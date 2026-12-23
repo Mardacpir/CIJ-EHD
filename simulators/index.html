@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-start-mode="general">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f4ef" />
+    <meta
+      name="description"
+      content="شبیه‌ساز انیمیشنی انحراف قطره‌های باردار در چاپ جوهرافشان پیوسته"
+    />
+    <title>آزمایشگاه پرواز قطره | CIJ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      const requestedMode = new URLSearchParams(location.search).get("mode");
+      if (requestedMode === "project" || requestedMode === "general") {
+        document.documentElement.dataset.startMode = requestedMode;
+      }
+    </script>
+    <script src="field-data.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="صفحهٔ شبیه‌ساز چاپ جوهرافشان">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><b>CIJ</b><small>FLIGHT LAB</small></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> شبیه‌ساز آموزشی الکتروهیدرودینامیک</div>
+        <div class="topbar-unit">دستگاه بین‌المللی یکاها <span>SI</span></div>
+      </header>
+
+      <section class="intro" id="home">
+        <div>
+          <p class="eyebrow">پرواز و جای‌گذاری قطره در چاپ پیوسته</p>
+          <h1>از بار قطره تا نقطهٔ چاپ</h1>
+          <p class="intro-copy">پارامترها را تغییر دهید و حرکت قطره‌ها را در میدان انحراف دنبال کنید.</p>
+        </div>
+        <div class="equation-chip" aria-label="نیروی الکتریکی برابر بار در میدان الکتریکی است">
+          <span>نیروی الکتریکی</span><b>F = qE</b>
+        </div>
+      </section>
+
+      <nav class="mode-tabs" role="tablist" aria-label="انتخاب مدل شبیه‌سازی">
+        <button class="mode-tab is-active" id="general-tab" tabindex="0" type="button" role="tab" aria-selected="true" aria-controls="sim-stage" data-mode="general">
+          <span class="tab-number">۰۱</span><span><b>مدل عمومی CIJ</b><small>میدان یکنواخت، قابل تنظیم</small></span>
+        </button>
+        <button class="mode-tab" id="project-tab" tabindex="-1" type="button" role="tab" aria-selected="false" aria-controls="sim-stage" data-mode="project">
+          <span class="tab-number">۰۲</span><span><b>مدل این پروژه</b><small>میدان عددی، تصویر رسانا و درگ</small></span>
+        </button>
+        <span class="tab-rule" aria-hidden="true"></span>
+      </nav>
+
+      <div class="sim-layout" id="sim-stage">
+        <main class="workspace">
+          <section class="scene-card" aria-label="نمای متحرک مسیر قطره‌ها">
+            <div class="scene-heading">
+              <div><span class="section-index">نمای پرواز</span><h2 id="scene-title">میدان یکنواخت میان صفحات</h2></div>
+              <div class="simulation-state" id="simulation-state"><span class="live-dot"></span><span id="simulation-state-label">در حال محاسبه</span></div>
+            </div>
+            <div class="scene-legend" aria-label="راهنمای شکل">
+              <span><i class="legend-mark legend-active"></i>قطرهٔ باردار</span>
+              <span><i class="legend-mark legend-neutral"></i>قطرهٔ خنثی</span>
+              <span><i class="legend-mark legend-field"></i>میدان الکتریکی</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="trajectory-canvas" aria-label="انیمیشن دوبعدی قطره‌های در حال حرکت، صفحات و مسیر آنها" role="img"></canvas>
+              <div class="scene-axis scene-axis-x">محور پرواز <span>x</span> (mm)</div>
+              <div class="scene-axis scene-axis-y"><span>y</span> (mm)</div>
+            </div>
+            <div class="time-control">
+              <button class="play-button" id="play-button" type="button" aria-label="پخش شبیه‌سازی" title="پخش / مکث">
+                <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 3.8v12.4L16.2 10z"/></svg>
+                <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.8 4.1h3.4v11.8H5.8zm5 0h3.4v11.8h-3.4z"/></svg>
+              </button>
+              <label class="sr-only" for="time-scrubber">زمان شبیه‌سازی</label>
+              <input id="time-scrubber" class="time-scrubber" type="range" min="0" max="1000" value="0" step="1" />
+              <span class="time-readout" id="time-readout">۰٫۰۰ ms</span>
+              <button class="restart-button" id="restart-button" type="button">از آغاز</button>
+            </div>
+          </section>
+
+          <section class="results-row" aria-label="نتایج شبیه‌سازی">
+            <article class="metric-card metric-primary"><span class="metric-label">انحراف میانگین قطره‌های باردار</span><div><b id="metric-impact">—</b><small>µm</small></div><span class="metric-foot" id="metric-impact-note">در صفحهٔ هدف</span></article>
+            <article class="metric-card"><span class="metric-label">خطای RMS جای‌گذاری</span><div><b id="metric-error">—</b><small>µm</small></div><span class="metric-foot">نسبت به قطرهٔ منفرد</span></article>
+            <article class="metric-card"><span class="metric-label">زمان پرواز میانگین</span><div><b id="metric-flight">—</b><small>ms</small></div><span class="metric-foot" id="metric-count">قطره‌های باردار</span></article>
+          </section>
+
+          <section class="plot-card" aria-label="نمودار نقطهٔ برخورد قطره‌ها">
+            <div class="plot-heading"><div><span class="section-index">نقطهٔ هدف</span><h2>پراکندگی مکان فرود</h2></div><span class="plot-unit">y در صفحهٔ چاپ (µm)</span></div>
+            <canvas id="landing-canvas" aria-label="نمودار مکان فرود هر قطره بر اساس شمارهٔ گسیل" role="img"></canvas>
+          </section>
+
+          <section class="model-note" aria-live="polite">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p id="model-note">مدل عمومی اثر ولتاژ، نسبت بار به جرم، فاصلهٔ صفحات و سرعت را در میدان یکنواخت نشان می‌دهد.</p>
+          </section>
+          <footer class="app-footer"><span>CIJ FLIGHT LAB</span><span>تهیه‌شده توسط علی اکبر غفوری · فیزیک، دانشگاه تهران</span><a href="../README.md">راهنمای بسته</a></footer>
+        </main>
+
+        <aside class="control-panel" aria-label="پارامترهای شبیه‌سازی">
+          <div class="panel-heading"><div><span class="section-index">تنظیمات ورودی</span><h2>شرایط پرواز</h2></div><button class="reset-params" id="reset-params" type="button" aria-label="بازگردانی مقادیر پیش‌فرض" title="بازگردانی پیش‌فرض‌ها">↺</button></div>
+          <p class="panel-description" id="panel-description">مدل آموزشی با میدان یکنواخت و امکان روشن و خاموش‌کردن درگ و نیروی بین قطره‌ها.</p>
+
+          <div class="mode-controls" id="general-controls" role="tabpanel" aria-labelledby="general-tab">
+            <div class="control-row"><label for="g-charge">بار هر قطره</label><output for="g-charge" id="g-charge-out"></output><input id="g-charge" type="range" min="0.10" max="0.90" step="0.01" value="0.45" data-suffix=" pC" /></div>
+            <div class="control-row"><label for="g-speed">سرعت آغازین</label><output for="g-speed" id="g-speed-out"></output><input id="g-speed" type="range" min="12" max="25" step="0.2" value="18" data-suffix=" m/s" /></div>
+            <div class="control-row"><label for="g-voltage">ولتاژ صفحات</label><output for="g-voltage" id="g-voltage-out"></output><input id="g-voltage" type="range" min="500" max="3000" step="50" value="1800" data-suffix=" V" /></div>
+            <div class="control-row"><label for="g-gap">فاصلهٔ صفحات</label><output for="g-gap" id="g-gap-out"></output><input id="g-gap" type="range" min="2.5" max="7" step="0.1" value="4" data-suffix=" mm" /></div>
+            <div class="control-row"><label for="g-plate-length">طول ناحیهٔ انحراف</label><output for="g-plate-length" id="g-plate-length-out"></output><input id="g-plate-length" type="range" min="4" max="9" step="0.2" value="6" data-suffix=" mm" /></div>
+            <div class="control-row"><label for="g-target">فاصله تا صفحهٔ چاپ</label><output for="g-target" id="g-target-out"></output><input id="g-target" type="range" min="12" max="24" step="0.5" value="15" data-suffix=" mm" /></div>
+            <div class="control-row"><label for="g-frequency">فرکانس تحریک</label><output for="g-frequency" id="g-frequency-out"></output><input id="g-frequency" type="range" min="60" max="160" step="2" value="100" data-suffix=" kHz" /></div>
+            <div class="control-row"><label for="g-nozzle">قطر جت</label><output for="g-nozzle" id="g-nozzle-out"></output><input id="g-nozzle" type="range" min="25" max="65" step="1" value="40" data-suffix=" µm" /></div>
+            <div class="control-row"><label for="g-count">تعداد قطره‌ها</label><output for="g-count" id="g-count-out"></output><input id="g-count" type="range" min="6" max="25" step="1" value="12" data-suffix=" قطره" /></div>
+            <div class="control-row select-row"><label for="g-code">الگوی بار</label><select id="g-code"><option value="all">همه باردار</option><option value="alternating">یکی در میان</option><option value="paired" selected>الگوی ۱۱۰۰</option></select></div>
+            <div class="toggle-list">
+              <label class="toggle-row"><input id="g-drag" type="checkbox" checked /><span class="toggle-switch"></span><span>درگ هوا</span><small>شیلر–ناومان</small></label>
+              <label class="toggle-row"><input id="g-pairs" type="checkbox" checked /><span class="toggle-switch"></span><span>برهم‌کنش کولنی</span><small>فضای آزاد</small></label>
+              <label class="toggle-row"><input id="g-gravity" type="checkbox" checked /><span class="toggle-switch"></span><span>گرانش</span><small>محور y منفی</small></label>
+            </div>
+          </div>
+
+          <div class="mode-controls" id="project-controls" role="tabpanel" aria-labelledby="project-tab" hidden>
+            <div class="control-row"><label for="p-charge">بار قطرهٔ فعال</label><output for="p-charge" id="p-charge-out"></output><input id="p-charge" type="range" min="0.15" max="0.90" step="0.01" value="0.45" data-suffix=" pC" /></div>
+            <div class="control-row"><label for="p-speed">سرعت آغازین</label><output for="p-speed" id="p-speed-out"></output><input id="p-speed" type="range" min="14" max="22" step="0.2" value="18" data-suffix=" m/s" /></div>
+            <div class="control-row"><label for="p-voltage">ولتاژ صفحات</label><output for="p-voltage" id="p-voltage-out"></output><input id="p-voltage" type="range" min="800" max="3000" step="50" value="1800" data-suffix=" V" /></div>
+            <div class="control-row"><label for="p-count">تعداد قطره‌ها</label><output for="p-count" id="p-count-out"></output><input id="p-count" type="range" min="6" max="25" step="1" value="25" data-suffix=" قطره" /></div>
+            <div class="control-row select-row"><label for="p-code">الگوی باردارسازی</label><select id="p-code"><option value="all">همه باردار</option><option value="alternating">یکی در میان</option><option value="paired" selected>الگوی ۱۱۰۰</option></select></div>
+            <div class="toggle-list">
+              <label class="toggle-row"><input id="p-images" type="checkbox" checked /><span class="toggle-switch"></span><span>بار القایی صفحات</span><small>تابع گرین شکاف</small></label>
+              <label class="toggle-row"><input id="p-pairs" type="checkbox" checked /><span class="toggle-switch"></span><span>برهم‌کنش قطره‌ها</span><small>کولن سه‌بعدی</small></label>
+            </div>
+            <div class="fixed-geometry"><span>هندسهٔ ثابت پروژه</span><b>g = 4 mm <i>·</i> L = 6 mm <i>·</i> S = 15 mm</b><small>شعاع از دبی جت و فرکانس تحریک محاسبه می‌شود.</small></div>
+          </div>
+
+          <div class="panel-divider"></div>
+          <div class="playback-control"><label for="playback-speed">سرعت نمایش</label><output id="playback-speed-out" for="playback-speed">۱٫۰×</output><input id="playback-speed" type="range" min="0.5" max="3" step="0.1" value="1.4" /></div>
+          <button class="run-button" id="run-button" type="button"><span>اجرای شبیه‌سازی</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></button>
+          <p class="rerun-hint">با تغییر پارامتر، محاسبه به‌طور خودکار به‌روز می‌شود.</p>
+        </aside>
+      </div>
+      <footer class="mobile-footer">مدل‌ها برای نمایش آموزشی‌اند؛ مقادیر مرجع در راهنمای بسته آمده‌اند.</footer>
+    </div>
+  </body>
+</html>

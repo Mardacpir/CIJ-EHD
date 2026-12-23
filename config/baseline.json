@@ -1,0 +1,10 @@
+{
+  "gap": 0.004, "start": 0.002, "end": 0.008, "transition": 0.0004,
+  "target": 0.015, "padding": 0.006, "voltage": 1800.0,
+  "nozzle": 0.00004, "jet_speed": 18.0, "frequency": 100000.0, "charge": 4.5e-13,
+  "density": 1000.0, "viscosity": 0.002, "tension": 0.038,
+  "conductivity": 0.05, "epsilon_r": 45.0, "gas_density": 1.20,
+  "gas_viscosity": 0.0000181, "gravity": 9.80665,
+  "charging_voltage": 100.0, "discharge_coefficient": 0.85,
+  "field_step": 0.000025, "images": 12, "seed": 314159
+}

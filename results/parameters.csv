@@ -1,0 +1,26 @@
+parameter,unit,nominal,one_factor_low,one_factor_high,UQ_support_low,UQ_support_high,provenance
+gap,m,0.004,0.004,0.004,0.004,0.004,stipulated reference input
+start,m,0.002,0.002,0.002,0.002,0.002,stipulated reference input
+end,m,0.008,0.008,0.008,0.008,0.008,stipulated reference input
+transition,m,0.0004,0.0004,0.0004,0.0004,0.0004,stipulated reference input
+target,m,0.015,0.015,0.015,0.015,0.015,stipulated reference input
+padding,m,0.006,0.003,0.012,0.006,0.006,stipulated reference input
+voltage,V,1800.0,0,2700.0,1764.0,1836.0,stipulated reference input
+nozzle,m,4e-05,4e-05,4e-05,3.88e-05,4.1200000000000005e-05,stipulated reference input
+jet_speed,m/s,18.0,14.4,21.599999999999998,17.099999999999998,18.900000000000002,stipulated reference input
+frequency,Hz,100000.0,100000.0,100000.0,99000.0,101000.0,stipulated reference input
+charge,C,4.5e-13,0,6.750000000000001e-13,4.05e-13,4.95e-13,stipulated reference input
+density,kg/m^3,1000.0,1000.0,1000.0,1000.0,1000.0,stipulated reference input
+viscosity,Pa s,0.002,0.002,0.002,0.002,0.002,stipulated reference input
+tension,N/m,0.038,0.038,0.038,0.038,0.038,stipulated reference input
+conductivity,S/m,0.05,0.05,0.05,0.05,0.05,stipulated reference input
+epsilon_r,1,45.0,45.0,45.0,45.0,45.0,stipulated reference input
+gas_density,kg/m^3,1.2,1.2,1.2,1.2,1.2,stipulated reference input
+gas_viscosity,Pa s,1.81e-05,1.81e-05,1.81e-05,1.81e-05,1.81e-05,stipulated reference input
+gravity,m/s^2,9.80665,9.80665,9.80665,9.80665,9.80665,stipulated reference input
+charging_voltage,V,100.0,100.0,100.0,100.0,100.0,stipulated reference input
+discharge_coefficient,1,0.85,0.85,0.85,0.85,0.85,stipulated reference input
+R,m,3.779763149684622e-05,3.779763149684622e-05,3.779763149684622e-05,3.628940269161238e-05,3.9313415030976344e-05,one primary drop per period
+mass,kg,2.2619467105846555e-10,2.2619467105846555e-10,2.2619467105846555e-10,2.0018340366234128e-10,2.545135584365883e-10,density times sphere volume
+pressure,Pa,224221.45328719722,143501.73010380624,322878.89273356396,202359.8615916955,247204.15224913493,derived hydraulic estimate; not integrated
+plate_length,m,0.006,0.006,0.006,0.006,0.006,biased window area

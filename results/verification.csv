@@ -1,0 +1,23 @@
+check,observed_difference_or_error,absolute_acceptance_limit,unit,status
+field round-trip across both components,0.0,1e-10,1/m,PASS
+odd symmetry of applied potential,1.1379786002407855e-15,2e-12,1,PASS
+isolated endpoint from reloaded field,0.0,2e-10,m,PASS
+three analytic trajectory comparisons,2.439454888092385e-19,1e-12,m,PASS
+relative field error versus exact slit,6.209984485328378e-05,0.0001,1,PASS
+observed harmonic order departure from two,0.0006361178495792874,0.03,1,PASS
+fine-grid landing shift,1.87347534214748e-10,1e-08,m,PASS
+end padding 6 versus 12 mm,6.012383516398878e-14,1e-08,m,PASS
+DOP853 tighter tolerance shift,8.85478881380462e-10,1e-08,m,PASS
+self image versus one-body Green force,2.5849394142282115e-26,1e-20,N,PASS
+midplane self force,-0.0,1e-21,N,PASS
+single-plane image limit at d/g=0.01,-4.851591820731471e-06,1e-05,1,PASS
+total axial internal force,6.617444900424222e-24,1e-19,N,PASS
+halved train step,4.89929611718334e-10,1e-08,m,PASS
+doubled image cutoff,8.471089254320427e-11,1e-09,m,PASS
+train integrator decoupled versus DOP853,1.3006528362202816e-09,1e-08,m,PASS
+observed drop overlap,0.0,0.0,m,PASS
+camera check independently reconstructed,0.0,1e-14,m,PASS
+Monte Carlo sample count,0,0,draws,PASS
+ensemble refined-step discrepancy,2.346524587051174e-10,1e-08,m,PASS
+reported quantiles from raw draws,0.0,1e-14,m,PASS
+ensemble mean from raw draws,0.0,1e-14,m,PASS

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use the code, data, figures, or documents in this repository, please cite it."
+title: "CIJ-EHD: Charged-drop deflection in a guarded continuous inkjet head"
+type: software
+authors:
+  - family-names: Ghafoori
+    given-names: Ali Akbar
+    affiliation: "Faculty of Physics, University of Tehran"
+    email: a.a.ghafoori@ut.ac.ir
+  - family-names: Shamsi
+    given-names: Arman
+    affiliation: "Faculty of Physics, University of Tehran"
+repository-code: "https://github.com/mardacpir/CIJ-EHD"
+license: "MIT AND CC-BY-4.0"
+date-released: "2026-12-23"
+keywords:
+  - continuous inkjet
+  - electrohydrodynamics
+  - charged droplets
+  - finite differences
+  - Green function
+  - space charge
+  - drop placement uncertainty
+abstract: >-
+  Reproducible numerical study and interactive simulator of charged-drop flight
+  in a guarded continuous inkjet head. The applied field is solved by finite
+  differences; neighbouring charges and conductor images are evaluated with a
+  three-dimensional slit Green function; trajectories, charging patterns,
+  uncertainty quantification, stability estimates, and verification checks are
+  provided together with an English educational review and a Persian technical
+  report.
+notes: >-
+  Code and browser simulator are licensed under MIT; documents, figures, and
+  numerical results are licensed under CC BY 4.0. See LICENSE for details.
+preferred-citation:
+  type: report
+  title: "Field fringing and code-dependent placement of charged drops in a guarded continuous inkjet head"
+  authors:
+    - family-names: Ghafoori
+      given-names: Ali Akbar
+      affiliation: "Faculty of Physics, University of Tehran"
+  year: 2026
+  notes: "Educational review (non-research article); see documents/manuscript.pdf"

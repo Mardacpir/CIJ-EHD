@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=20mm,bottom=19mm,headheight=14pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tabularx,array,graphicx,caption,fancyhdr,enumitem,xcolor}
+\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163941}\definecolor{accent}{HTML}{007C7B}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.0ex}{.7ex}\titlespacing*{\subsection}{0pt}{1.2ex}{.4ex}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\captionsetup{font=small,labelfont={bf,color=accent},justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Charged-drop flight in a guarded CIJ head}
+\fancyhead[R]{\small\sffamily Educational review}\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\fig}[4][.96]{\begin{center}\includegraphics[width=#1\linewidth]{../figures/#2.pdf}\captionof{figure}{\textbf{#3.} #4}\end{center}}
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\um}{\,\mu\mathrm{m}}\newcommand{\dt}{\Delta V}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Field fringing and code-dependent placement of charged drops in a guarded continuous inkjet head},pdfauthor={Ali Akbar Ghafoori},pdfsubject={Educational review of charged-drop flight in continuous inkjet printing},pdfkeywords={continuous inkjet, electrohydrodynamics, charged droplets, educational review}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{accent} Educational review \enspace{\normalfont\itshape (non-research article)}\par}
+{\sffamily\LARGE\bfseries\color{ink} Field fringing and code-dependent placement of charged drops in a guarded continuous inkjet head\par}
+{\large\bfseries Ali Akbar Ghafoori}\\
+Faculty of Physics, University of Tehran\\
+{\small \href{mailto:ali111ghafoori@gmail.com}{\nolinkurl{ali111ghafoori@gmail.com}}\enspace\textperiodcentered\enspace
+\href{mailto:a.a.ghafoori@ut.ac.ir}{\nolinkurl{a.a.ghafoori@ut.ac.ir}}}\\
+{\small GitHub profile \enspace\href{https://github.com/mardacpir}{\nolinkurl{github.com/mardacpir}}}
+
+\section{Abstract and keywords}
+This educational review explains how electrode geometry, aerodynamic drag and the charging sequence determine where a drop lands in continuous inkjet printing. It follows a forced jet through breakup, relates the charge retained at pinch-off to the charging electrode, and traces the resulting drop through a nonuniform electric field. A worked simulation shows how to calculate the applied field by finite differences, include neighbouring charges and conductor images with a slit Green function, and integrate the trajectory to a fixed observation plane. In the example, a drop carrying 0.45 pC and launched at 18 m/s deflects by 183.44 micrometres over 15 mm under a 1.8 kV bias. Replacing the computed field with a uniform window increases the predicted deflection by 1.75 micrometres with drag held fixed and images omitted. A 25-drop example shows why a charging sequence can reduce the largest placement error while increasing the root-mean-square error of the charged drops. Analytical solutions check the numerical implementation. A published camera measurement provides a separate check on the relation between jet volume and drop diameter.
+
+\textbf{Keywords}\quad Continuous inkjet, space charge, Green function, electric deflection, drop stability, placement uncertainty.
+
+\section{Introduction and prior work}
+Electrostatically deflected jets encode position through charge imparted near pinch-off \cite{sweet,fillmore}. Digital fabrication texts describe the separation of jet forcing, charge selection and downstream flight \cite{hutchings,hoath}. Errors in charge, timing or drag can therefore map the same voltage command to different dot centres. Ikegawa et al.\ measured CIJ drop properties and studied placement with a coupled gas-flow calculation \cite{ike14}. Their later simulation handed breakup data to a flight solver \cite{ike15}. Those studies establish the importance of wakes, satellites and code history. Their apparatus included an asymmetric electrode geometry.
+
+The guarded channel provides a worked example in which the applied field and the forces induced by the drops can be checked independently. Following each drop to the same observation plane lets the reader compare the shift caused by field fringing with the error introduced by neighbouring charges and the spread due to uncertain launch conditions. Holding the drop radius fixed and then allowing it to follow the jet flux illustrates why the predicted sensitivity to launch speed depends on how the comparison is made.
+\newpage
+\section{Physical and mathematical model}
+\subt{Segmented conducting walls}
+Let $x$ follow the jet, $y$ point upward and $z$ span the plates. The launch is at $(0,0,0)$ just after separation, the target at $x=S$. The walls at $y=\pm g/2$ are infinite in $z$. Their lower and upper traces are $+\dt W(x)/2$ and $-\dt W(x)/2$. Set $W=B_w*\mathbf1_{[a,b]}$ for a normalized box $B_w$ of width $w$. This gives a linear transition between each biased segment and its grounded guard. It prescribes the potential across the narrow transition. A dielectric spacer with an unknown trace would require a material interface problem.
+\begin{equation}
+ -\nabla\cdot(\epsilon_0\nabla\phi)=\rho_f,\quad
+ \phi=\phi_0+\phi_q,\quad \mathbf E_0=-\nabla\phi_0,\quad
+ \rho_f=\sum_j q_j\delta^{(3)}(\mathbf r-\mathbf r_j).
+ \label{eq:p}
+\end{equation}
+The source-free applied problem for $\phi_0$ is two-dimensional. Its axial boundaries are grounded at $-p,S+p$. The charge reaction $\phi_q$ uses a three-dimensional slit open at infinity in $x,z$, with zero potential on both walls. The axial end planes truncate only the applied-field calculation. They represent distant numerical boundaries, whereas the observation plane does not affect the field.
+
+\subt{Charging, formation and stability screens}
+For one primary sphere per period and jet diameter $D_j$, equality of jet flux and emitted volume gives
+\begin{equation}
+ R^3=3D_j^2U/(16f),\quad m=4\pi\rho_lR^3/3,\quad
+ q\simeq C_{\rm eff}(V_j-V_c),\quad \tau_e=\epsilon_l/\sigma_l .
+\end{equation}
+$C_{\rm eff}$ represents the breakup geometry and synchronization. We prescribe $q$ after separation. Fast bulk relaxation redistributes charge on its surface and does not discharge an isolated sphere. For gas permittivity $\epsilon_0$, the isolated Rayleigh threshold and the inviscid, uncharged jet dispersion relation are \cite{plateau,rayleigh}
+\begin{equation}
+ q_R=8\pi\sqrt{\epsilon_0\gamma R^3},\qquad
+ \omega^2=\frac{\gamma}{\rho_l A^3}\,s(1-s^2)\frac{I_1(s)}{I_0(s)},\quad
+ A=D_j/2,\quad s=kA .
+ \label{eq:stability}
+\end{equation}
+$\omega$ is a temporal growth exponent. Imposed forcing selects $k=2\pi f/U$. The temporal relation screens the unbroken jet and $q_R$ screens an already detached drop. Neither determines the charge captured at the neck.
+
+\subt{Interfacial physics and the flight reduction}
+For an Ohmic leaky dielectric, $\mathbf J=\sigma\mathbf E$ and $\mathbf T_e=\epsilon(\mathbf E\mathbf E-\tfrac12 E^2\mathbf I)$. Define $[\,\cdot\,]$ as gas minus liquid with outward liquid normal $\mathbf n$ and $\kappa=2/R$ on a sphere. The interface satisfies \cite{melcher,saville}
+\begin{align}
+ q_s&=[\epsilon\mathbf E]\cdot\mathbf n,&
+ D_t^s q_s+q_s\nabla_s\cdot\mathbf u&=-[\sigma\mathbf E]\cdot\mathbf n,\\
+ [\mathbf T_h+\mathbf T_e]\mathbf n&=\gamma\kappa\mathbf n,&
+ \mathbf T_h&=-p\mathbf I+\mu(\nabla\mathbf u+\nabla\mathbf u^{T}).
+\end{align}
+Here $p$ denotes the local hydrodynamic pressure in either phase in this constitutive equation. Tangential electric traction is $q_s\mathbf E_t$. The flight model keeps the resultant monopole force on an assumed sphere. It omits induced dipole forces in field gradients, shape feedback, surface diffusion and exchange of net charge with the gas.
+\newpage
+\subt{Forces, images and analytical transfer}
+With gas velocity $\mathbf u_g$, drop velocity $\mathbf v_i$ and gravity downward,
+\begin{align}
+ \dot{\mathbf r}_i&=\mathbf v_i,\quad m\dot{\mathbf v}_i=q_i\mathbf E_0+
+ \mathbf F_{q,i}-m g_0\mathbf e_y-m\beta(\mathbf v_i-\mathbf u_g),\\
+ \beta&=\frac{9\mu_g}{2\rho_lR^2}(1+0.15\,{\rm Re}^{0.687}),\qquad
+ {\rm Re}=2\rho_g R|\mathbf v_i-\mathbf u_g|/\mu_g .
+ \label{eq:drag}
+\end{align}
+The Schiller--Naumann relation applies to an isolated sphere at the moderate Reynolds numbers sampled here \cite{clift}. With $u_i=y_i+g/2$, let $R^{+}_{ijn}$ and $R^{-}_{ijn}$ be distances to a point at $(x_j,u_j+2ng,z_j)$ and $(x_j,-u_j+2ng,z_j)$. A Dirichlet slit kernel \cite{griffiths,jackson} gives
+\begin{equation}
+ \mathbf F_{q,i}=-\frac{q_i}{4\pi\epsilon_0}
+ \sum_jq_j\nabla_i\sum_{n\in\mathbb Z}
+ \left(\frac{1}{R^{+}_{ijn}}-\frac{1}{R^{-}_{ijn}}\right)_{\rm reg}.
+ \label{eq:green}
+\end{equation}
+Differentiate with source positions fixed, then evaluate at the receiver. Only the direct $i=j,n=0$ term is removed. Own images remain. Real neighbours supply discrete space charge, so adding a separate cloud field would count it twice. Symmetric even and odd image heights preserve the zero centreline self-force.
+
+A top-hat applied field with acceleration $a_e=q\dt/(mg)$ permits a fixed-plane benchmark. Set $T_\xi=\xi/U$ and $H(t)=t_+^2/2$ without drag. For Stokes drag with rate $\beta_0=9\mu_g/(2\rho_lR^2)$ and still gas, substitute $T_\xi=-\ln(1-\beta_0\xi/U)/\beta_0$ and $H(t)=[t_+-(1-e^{-\beta_0 t_+})/\beta_0]/\beta_0$, where $t_+=\max(0,t)$. Both cases yield
+\begin{equation}
+ y(S)=a_e[H(T_S-T_a)-H(T_S-T_b)]-g_0H(T_S).
+ \label{eq:top}
+\end{equation}
+In the ballistic limit the electrical term is $a_e(b-a)[S-(a+b)/2]/U^2$. The Stokes flight reaches the target only for $\beta_0 S<U$.
+
+\section{Simulation methodology}
+A five-point Dirichlet Laplacian on a regular grid is inverted by a type-I discrete sine transform of its interior right-hand side. Boundary nodes enter the right-hand side once. Centred gradients provide the field; bilinear interpolation samples it at the moving centre. For isolated flight, DOP853 advances $(t,y,v_x,v_y)$ with $x$ as independent variable, $d/dx=v_x^{-1}d/dt$. Thus the endpoint is sampled at exactly $S$. Top-hat benchmarks split the step sequence at both discontinuities.
+
+A finite train starts in an empty channel. Drops enter every $1/f$ with identical initial velocity. Synchronous midpoint steps ($2.5\,\mu$s) evaluate all active pair and wall forces. Linear interpolation locates the target crossing and removes each drop after the crossing step. We compare all-charged and repeating 1100 charge codes, starting with the first bit and truncating after 25 drops. Twelve image pairs per family are retained. Runs with different step sizes, image counts and burst lengths check the observable. The code guards wall clearance and contact in the configurations used. Source and target do not model conductive hardware. The Monte Carlo ensemble uses a separate vectorized fourth-order integrator \cite{scipy,docs}.
+\newpage
+\section{Parameters and data}
+\begin{center}\captionof{table}{Reference operating point. Values are assumed design inputs or derived by the equations shown. The measured comparator is independent and appears in Section 8.}
+\small\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Quantity & Nominal value & Variation or construction\\\midrule
+Nozzle and emerging jet $D_j$ & $40\um$ & Equal diameters assumed, $\pm3\%$ in the ensemble\\
+Launch speed $U$, forcing $f$ & $18$ m/s, $100$ kHz & Fixed-radius sweep 14.4--21.6 m/s, ensemble $\pm5\%,\pm1\%$\\
+Feed gauge pressure & $224$ kPa & Hydraulic estimate $\rho_l(U/C_d)^2/2$, assumed $C_d=0.85$\\
+$R$, $m$, separation $U/f$ & $37.80\um$, $2.262\,10^{-10}$ kg, $180\um$ & One primary per forcing period\\
+$|V_c-V_j|$, $q$ & $100$ V, $0.45$ pC & Assumed charging magnitude and positive test charge, sweep $0$--$0.675$ pC\\
+$\dt$, $g$, $b-a$ & $1.8$ kV, $4$ mm, $6$ mm & Voltage sweep $0$--$2.7$ kV, fixed geometry\\
+$a$, $b$, $w$, $S$, $p$ & $2,8,0.4,15,6$ mm & End padding tested at 3 and 12 mm\\
+$\rho_l,\mu_l,\gamma$ & $1000$ kg/m$^3$, $2$ mPa\,s, $38$ mN/m & Newtonian test ink, constant properties\\
+$\sigma_l,\epsilon_l/\epsilon_0$ & $0.05$ S/m, $45$ & Used in the relaxation screen\\
+$\rho_g,\mu_g,g_0$ & $1.20$ kg/m$^3$, $18.1\,\mu$Pa\,s, $9.80665$ m/s$^2$ & Still gas in the main experiment\\\bottomrule
+\end{tabularx}\end{center}
+
+At launch $\mathrm{Re}=90.2$, so a Stokes-only flight is an analytical comparison. The period is $10\,\mu$s and $\tau_e=7.97$ ns. The apparent transfer capacitance $|q/(V_c-V_j)|=4.5$ fF is an operating-point assumption. Applying a different charging voltage requires a measured transfer function. The theoretical exit pressure ignores supply losses and the capillary pressure at the nozzle.
+
+\section{Code and simulation package}
+The archive includes a JSON operating point, a Python solver, the complete SI tables, unit-voltage grid and figure sources. With Python 3.12 and the pinned packages installed, the following two commands regenerate the tables and figures from the project root.
+\begin{verbatim}
+python src/study.py
+python src/figures.py
+\end{verbatim}
+The field interface stores arrays in $(x,y)$ order. The gradients have units m$^{-1}$ for one volt of applied difference. Multiplying by the signed voltage gives V/m. The trajectory table stores time in seconds and coordinates in metres. The train table additionally stores emission index, charge, absolute arrival time and residual from an isolated drop with matching charge. In the uncertainty table, each row contains the primitive inputs and its derived radius. The Persian companion report gives the kernel summation, an example of reloading the field, and the input and output dictionaries.
+
+Two sensitivity definitions are evaluated. To measure flight response to $U$ or $q/m$ alone, keep $R$ fixed. To propagate operating tolerances, vary independent $q,U,D_j,f,\dt$ and recalculate $R$. This distinction changes the speed dependence because the mass now follows the jet flux.
+\newpage
+\section{Results and discussion}
+\fig[.89]{01_field}{Field exposure}{The finite-difference potential and field lines show opposite wall biases and the grounded guards. Dotted lines mark emission and observation. The midplane field reaches 98.2\% of $\dt/g$ at $x=5$ mm and is already 17.4\% of this scale at $x=1$ mm, upstream of the biased segment.}
+For a trajectory with nearly constant axial speed the electrical displacement is proportional to $\int_0^S(S-x)E_y(x,0)\,dx$. Symmetric fringing preserves the total area and first moment of the field on the infinite centreline. Starting at $x=0$ discards part of the upstream tail. Thus an appreciable local fringe can yield a modest integrated displacement difference.
+\fig[.92]{02_flight}{Time history and endpoint ablation}{The computed $y(t)$ extends to a later arrival with finite-Re drag. Bars give differences from the uniform ballistic model, including gravity in every run. Switching the applied field with drag held fixed isolates fringing.}
+The ballistic top-hat gives $162.38\um$. With the finite field and no images, finite-Re drag raises the impact from $161.21$ to $183.42\um$. Axial slowing gives the transverse force more time to act. Arrival changes from 0.8334 to 0.9282 ms. With finite-Re drag, the uniform window yields $185.18\um$, a $1.75\um$ overestimate. Adding the isolated drop's conductor reaction to the finite-field model shifts placement by $0.014\um$.
+\newpage
+\fig{03_sweep}{Local transfer characteristics}{The applied-voltage sweep and the independent fixed-radius sweeps solve the same single-drop equation. Gravity supplies a negative intercept. The downward slope with speed follows the reduced flight time.}
+At 0, 0.9, 1.8 and 2.7 kV, $y(S)$ is $-3.94$, $89.75$, $183.44$ and $277.14\um$. Near nominal conditions, central one-percent perturbations give logarithmic sensitivities $1.021$ for $q/m$, $1.021$ for $\dt$ and $-2.064$ for $U$. These slopes use the total signed impact, including gravity. At constant radius a speed reduction of 20\% increases placement to $291.07\um$. Acceleration depends on the product $q\dt/m$. A single dot location cannot identify both $q$ and field strength independently.
+
+\fig{04_train}{Space charge in a finite burst}{The left panel compares each slit-kernel endpoint to an isolated drop of the same charge. The right panel subtracts a free-space Coulomb run from a conducting-slit run for the 1100 code, including both own and mutual images. Neutral drops have no electrical force in this monopole model.}
+Define $e_i=y_i(S)-y_{\rm iso}(S;q_i)$. For 25 charged drops the leading drop has $e_1=-2.16\um$ and the trailing drop $e_{25}=+2.76\um$. Axial repulsion first advances the leader and delays the trailer, changing their exposure times. The paired code produces opposite biases within most pairs. Its RMS over the 13 charged drops is $1.40\um$ versus $0.83\um$ over 25 for the all-charged burst. The paired code reduces the largest absolute residual to $1.74\um$, so RMS and peak distortion rank the codes differently. For a source with continuously repeated codes, edge residuals from an initially empty burst require separate treatment.
+\newpage
+\fig{05_uncertainty}{Conditional impact distribution}{Independent uniform tolerances on charge, speed, jet diameter, frequency and voltage pass through flux conservation and single-drop flight. Dashed lines show empirical 2.5 and 97.5 percentiles. Signed rank correlations use the original sampled inputs.}
+The assumed half-widths are respectively 10, 5, 3, 1 and 2 percent. With 2,048 draws and seed 314159 the mean is $184.90\um$, the sample standard deviation $21.46\um$, and the median $183.63\um$. The central 95\% spans $147.23$--$228.36\um$. The rank correlations for speed, charge and jet diameter are $-0.797$, $+0.503$, and $-0.273$. From $m\propto D_j^2U/f$, the ballistic electrical displacement scales as $q\dt f/(D_j^2 U^3)$. The extra factor of $U^{-1}$ relative to the fixed-radius sweep explains the strong speed ranking. These assumed variations characterize one isolated drop. A train with correlated jitter has a different distribution.
+
+\fig{06_stability}{Formation and charge screens}{The positive real growth rate of the uncharged inviscid cylinder peaks near the imposed forcing. The zero branch for $kA>1$ denotes zero exponential growth. The second panel evaluates the isolated conducting-sphere charge threshold as radius changes at fixed surface tension.}
+The imposed $kA=0.698$ lies near the most amplified mode $0.697$, with growth rate $2.37\,10^4$ s$^{-1}$. The jet Ohnesorge number based on $A$ is 0.073, so viscosity can shift the rate. An amplitude or a measured breakup length is needed to infer a pinch-off location. The isolated-drop fissility $(q/q_R)^2=0.0176$ and electric capillary number $\epsilon_0(\dt/g)^2R/\gamma=0.00178$ are small. A gas Weber number of 0.77 at launch provides a weaker margin for the spherical-drag assumption.
+\newpage
+\section{Verification, validation and uncertainty limits}
+\fig[.94]{07_verification}{Two convergence observables}{The manufactured harmonic Dirichlet problem exhibits second-order potential convergence. The physical endpoint includes moving-point interpolation and ODE error. Tiny nonmonotonic differences at the finest levels preclude a reliable impact convergence order.}
+For an independent continuum field test, convolve the wall window with the midplane kernel $K(x)=\pi\,\mathrm{sech}^2(\pi x/g)/(2g)$. Fourier transformation of Laplace's equation gives $\widehat K=(|k|g/2)/\sinh(|k|g/2)$. Hence $E_y(x,0)=(\dt/g)(K*W)(x)$. On 601 points across the flight interval, the maximum error at $h=25\um$ is $27.94$ V/m, $6.21\,10^{-5}$ of $\dt/g$. The difference in physical impact between 25 and $12.5\um$ is $0.19$ nm, smaller than the $0.89$ nm shift upon tightening the trajectory tolerance by two orders. The neutral ballistic and both uniform-field tests agree with Eq.~\eqref{eq:top} or its neutral limit within $3\,10^{-19}$ m.
+\begin{center}\captionof{table}{Independent and numerical checks. Differences are specific to the stated observable.}
+\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Comparison & Result\\\midrule
+Published camera diameter \cite[Table 1]{ike14} & $D_j=65\um$, observed interval $304\um$ imply diameter $(1.5D_j^2\lambda)^{1/3}=124.43\um$. Measured diameter $125\um$, residual $-0.455\%$.\\
+Isolated-drop drag correlation & At launch $C_D=1.146$ versus $1.131$ from the Beard--Pruppacher fit as quoted in \cite[Eq.~5]{ike14}.\\
+Train resolution, paired code & Doubling four steps per period changes any impact by at most $0.49$ nm. Doubling 12 image pairs gives $0.085$ nm.\\
+Burst length & At a common interior code phase the residual is $-1.233,-1.194,-1.180\um$ for 25, 41, 57 drops respectively.\\\bottomrule
+\end{tabularx}\end{center}
+The diameter check uses a measured spacing and assumes equal jet and nozzle diameters. The publication gives no table uncertainty and the geometries differ. A same-head impact measurement would test charging, field and flight jointly. The particle spacing is only 2.38 diameters at launch, a range where wake interaction matters \cite{ike14}. A uniform axial gas coflow of 4.5 or 9 m/s changes isolated placement to $172.05$ or $164.16\um$. These scenarios quantify sensitivity to gas motion without estimating a real wake.
+\newpage
+\section{Conclusions}
+The nearly linear voltage response coexists with substantial curvature in the speed response. In this geometry the uniform-field approximation produces micrometre-scale placement bias after most of the upstream and downstream fringe contributions compensate. Axial drag changes the flight time enough to shift the single-drop result by over $20\um$ at fixed applied field.
+
+End effects and pair membership give different signs of the space-charge residual. For the two codes tested, reducing the peak absolute residual increases the charged-drop RMS. Thus specifying the placement loss function matters even before modelling an ink supply or gutter. Across the stated single-drop tolerance ranges, speed ranks ahead of charge. This ranking depends on the flux closure and the assigned input distributions.
+
+A matched experiment would record the electrode trace and geometry, charge and speed per emitted bit, the air velocity along the train, and the camera-calibrated dot centre at fixed $S$. Independent sweeps of voltage and forced frequency would test the predicted fringe bias and the contribution of the flux relation. Satellite frequency and volume would constrain a subsequent VOF breakup calculation with a Taylor--Melcher charge interface.
+
+\section{Article and companion materials}
+Sections 1--3 review the literature and physical model. Sections 4--6 describe how to reproduce the worked example, and Sections 7--9 interpret its results and limits. The Persian report follows the same eleven-section order and supplies a parameter ledger, derivations, error definitions and rerun instructions.
+\begin{center}\captionof{table}{Reproduction map. CSV outputs carry SI units in the header.}
+\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Result & Files under \texttt{results/}\\\midrule
+Applied field and convergence (Figs.\ 1, 7) & \texttt{field\_unit.npz}, \texttt{field\_exact.csv}, \texttt{mesh.csv}, \texttt{domain.csv}\\
+Flight and control curves (Figs.\ 2, 3) & \texttt{traces.csv}, \texttt{ablation.csv}, \texttt{sweep.csv}, \texttt{elasticity.csv}\\
+Finite bursts (Fig.\ 4) & \texttt{train.csv}, \texttt{train\_checks.csv}, \texttt{burst\_length.csv}\\
+Input propagation (Fig.\ 5) & \texttt{uq\_samples.csv}, \texttt{uq\_ranks.csv}, \texttt{uq\_quantiles.csv}\\
+Stability (Fig.\ 6) & \texttt{stability.csv}, \texttt{summary.json}\\
+Benchmarks and closure limits & \texttt{analytic.csv}, \texttt{ode.csv}, \texttt{external\_check.csv}, \texttt{coflow.csv}\\\bottomrule
+\end{tabularx}\end{center}
+Each figure is supplied as a vector PDF and raster PNG. The checker exercises analytical limits, convergence, the published diameter comparison and summary statistics. The archive includes editable sources.
+
+\newpage
+\section{References}
+\begingroup\small\def\section*#1{}\setlength{\parskip}{0pt}\bibliographystyle{IEEEtran}\bibliography{../reference/library}\endgroup
+\end{document}
