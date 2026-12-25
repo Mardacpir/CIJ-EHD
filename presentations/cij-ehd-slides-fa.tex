@@ -1,0 +1,462 @@
+% Compile with XeLaTeX from presentations/; the seven figures are in ../figures/.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage{tikz}
+\usepackage[mathdigits=default]{xepersian}
+\settextfont[BoldFont={XB Niloofar},BoldFeatures={FakeBold=2}]{XB Niloofar}
+\setdigitfont{XB Niloofar}
+\setlatintextfont{TeX Gyre Heros}
+\graphicspath{{../figures/}{figures/}}
+
+\definecolor{deep}{HTML}{123C3C}
+\definecolor{teal}{HTML}{087D72}
+\definecolor{warm}{HTML}{F5F6F1}
+\definecolor{faint}{HTML}{E5F1EA}
+\definecolor{muted}{HTML}{657B76}
+\definecolor{ink}{HTML}{1C3435}
+\definecolor{amber}{HTML}{C9764D}
+
+\hypersetup{
+  colorlinks=true,urlcolor=teal,
+  pdftitle={Charged-drop deflection in continuous inkjet printing},
+  pdfsubject={Persian educational presentation},
+  pdfauthor={Ali Akbar Ghafoori}
+}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=deep,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{itemize item}{fg=teal}
+\setbeamercolor{itemize subitem}{fg=teal}
+\setbeamerfont{frametitle}{size=\fontsize{18}{24}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{12}{18}\selectfont}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{itemize item}{\raisebox{.25ex}{\scriptsize\textbullet}}
+\setbeamertemplate{itemize subitem}{\raisebox{.25ex}{\tiny\textbullet}}
+\setbeamertemplate{frametitle}{%
+  \vspace{2.7mm}\hbox to \textwidth{\insertframetitle\hfill}%
+  \vspace{1.8mm}\par{\color{teal}\rule{\textwidth}{0.45pt}}\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=4mm,dp=1.6mm,leftskip=9mm,rightskip=9mm]{normal text}%
+  \color{muted}\fontsize{7}{9}\selectfont
+  \lr{CIJ / EHD}\hfill انحراف قطرات باردار \hfill \lr{\insertframenumber}
+  \end{beamercolorbox}}}
+\setbeamertemplate{caption}{\insertcaption}
+\setlength{\parskip}{3pt}
+\newcommand{\source}[1]{\par\vspace{1mm}{\color{muted}\fontsize{8}{11}\selectfont #1}\par}
+\newcommand{\takeaway}[1]{\par\vspace{1mm}{\color{teal}\small\bfseries #1}\par}
+\setbeamercolor{highlight}{fg=deep,bg=faint}
+\newcommand{\figurepanel}[2][.99\linewidth]{\centering\includegraphics[width=#1]{#2}}
+\newcommand{\engx}[1]{\lr{#1}}
+\newcommand{\mic}{\,\mu\mathrm{m}}
+\newcommand{\headline}[1]{{\color{teal}\fontsize{10}{15}\selectfont #1}\par\vspace{1mm}}
+\newcommand{\projecttitle}{انحراف الکتروهیدرودینامیکی قطرات باردار در چاپ جوهرافشان پیوسته}
+
+\title{\projecttitle}
+\author{علی‌اکبر غفوری}
+\institute{دانشکدهٔ فیزیک، دانشگاه تهران}
+\date{}
+\begin{document}
+\usebeamerfont{normal text}
+
+% 1. Title and abstract
+\begin{frame}[plain,noframenumbering]
+\vspace{4mm}
+{\color{teal}\fontsize{11}{15}\selectfont ارائهٔ آموزشی و مروری \hfill \engx{CIJ \quad / \quad EHD}}
+\vspace{4mm}\par
+{\color{deep}\fontsize{24}{35}\selectfont\bfseries
+انحراف الکتروهیدرودینامیکی\\[1mm]
+قطرات باردار در چاپ پیوسته\par}
+\vspace{2mm}
+{\color{muted}\fontsize{13}{20}\selectfont
+از میدان الکتریکی و بار فضایی تا دقت نقطهٔ چاپ\par}
+\vspace{5mm}
+{\color{teal}\rule{25mm}{1.3pt}}\par
+\vspace{1mm}
+{\fontsize{13}{20}\selectfont علی‌اکبر غفوری \quad | \quad دانشکدهٔ فیزیک، دانشگاه تهران\par}
+\vfill
+{\color{muted}\fontsize{9}{13}\selectfont\engx{Continuous inkjet \quad · \quad electrohydrodynamics \quad · \quad simulation}}
+\vspace{1mm}
+\end{frame}
+
+% 2. CIJ and problem
+\section{زمینه و هدف}
+\begin{frame}{چاپ پیوسته چگونه محل قطره را تعیین می‌کند؟}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\headline{از جت تا نقطهٔ چاپ}
+\begin{itemize}\setlength\itemsep{5pt}
+\item تحریک تناوبی، جت را به قطره تبدیل می‌کند.
+\item الکترود شارژ، بار قطره را هنگام جدایش تعیین می‌کند.
+\item میدان صفحات، قطره را به محل موردنظر می‌رساند.
+\end{itemize}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{latin}
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,>=stealth]
+ \fill[faint] (-.2,-1.3) rectangle (7.2,1.7);
+ \fill[muted!55] (0,-.35) rectangle (.55,.35);
+ \fill[white] (.16,-.12) rectangle (.56,.12);
+ \draw[teal,line width=1.5pt] (.55,0)--(1.3,0);
+ \fill[teal!20] (1.3,-.44) rectangle (1.8,.44);
+ \draw[teal!65,line width=.6pt] (1.3,-.44) rectangle (1.8,.44);
+ \fill[deep!70] (2,-.9) rectangle (4.9,-.77);
+ \fill[deep!70] (2,.82) rectangle (4.9,.95);
+ \draw[teal!55,->,thin] (3.1,-.65)--(3.1,.60);
+ \draw[teal!55,->,thin] (3.9,-.65)--(3.9,.60);
+ \draw[muted!80,line width=1.1pt] (6.3,-.85)--(6.3,1.1);
+ \draw[teal,line width=1.3pt] (1.8,0)..controls (3.5,0) and (4.8,.13)..(6.3,.65);
+ \foreach \x/\y in {2.0/.01,2.5/.02,3.0/.04,3.5/.08,4.0/.14,4.5/.21,5.0/.30,5.5/.41,6.0/.57}
+  \fill[teal] (\x,\y) circle (.07);
+ \node[font=\fontsize{7}{9}\selectfont,text=ink,above] at (.35,.35) {Nozzle};
+ \node[font=\fontsize{7}{9}\selectfont,text=ink,below] at (1.55,-.55) {Charge};
+ \node[font=\fontsize{7}{9}\selectfont,text=ink,below] at (3.45,-1.04) {Plates};
+ \node[font=\fontsize{7}{9}\selectfont,text=ink,below] at (6.3,-.98) {Target};
+ \node[font=\fontsize{8}{10}\selectfont,text=ink] at (5.48,.94) {$q\mathbf E$};
+\end{tikzpicture}
+\end{latin}
+\end{column}
+\end{columns}
+\takeaway{هدف: محاسبهٔ مسیر و تفکیک سهم میدان لبه، درگ و بار فضایی.}
+\source{\engx{Sweet, 1965 [1]; Fillmore et al., 1977 [2]}}
+\end{frame}
+
+% 3. Literature
+\begin{frame}{مرور پیشینه و پرسش‌های اصلی}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\headline{پیشینه}
+\begin{itemize}\setlength\itemsep{5pt}
+\item باردارسازی و انحراف الکترواستاتیکی در چاپ پیوسته [۱، ۲].
+\item شبیه‌سازی و مشاهدهٔ تداخل الکتریکی و آیرودینامیکی قطره‌ها [۳، ۴].
+\item نظریهٔ شکست جت و مدل دی‌الکتریک نشتی [۵–۷].
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\headline{پرسش‌های ارائه}
+\begin{itemize}\setlength\itemsep{5pt}
+\item میدان لبه نقطهٔ فرود را چقدر تغییر می‌دهد؟
+\item الگوی بار چه اثری بر خطای جای‌گذاری دارد؟
+\item حساسیت و عدم‌قطعیت به کدام ورودی‌ها وابسته‌اند؟
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\takeaway{یک هندسهٔ مرجع، مقایسهٔ جداگانهٔ این اثرها را امکان‌پذیر می‌کند.}
+\end{frame}
+
+% 4. Geometry
+\section{مدل فیزیکی و ریاضی}
+\begin{frame}{هندسه و فرض‌های مدل}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.45\textwidth}
+\vspace{2mm}
+\begin{itemize}\setlength\itemsep{5pt}
+\item قطره پس از جدایش در مرکز شکاف رها می‌شود.
+\item دو قطعهٔ بایاس‌شده میان محافظ‌های زمین‌شده قرار دارند.
+\item صفحهٔ هدف در فاصلهٔ $S$، مختصات برخورد را ثبت می‌کند.
+\end{itemize}
+\end{column}
+\begin{column}{.51\textwidth}
+\figurepanel{01_field.pdf}
+\source{شکل ۱ پروژه: پتانسیل، خطوط میدان و میدان محور}
+\end{column}
+\end{columns}
+\takeaway{فرض‌ها: قطرهٔ کروی، بار ثابت، میدان شبه‌ساکن و دیواره‌های نامحدود در راستای عرض.}
+\end{frame}
+
+% 5. Field and Green
+\begin{frame}{میدان اعمالی و بار فضایی}
+\headline{پتانسیل کل از برهم‌نهی دو مسئله به دست می‌آید}
+\[
+ \phi=\phi_0+\phi_q,
+ \qquad
+ \nabla^2\phi_0=0,
+ \qquad
+ -\epsilon_0\nabla^2\phi_q=\sum_j q_j\,\delta^{(3)}(\mathbf r-\mathbf r_j).
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item $\phi_0$: میدان دوبعدی صفحات با شرایط مرزی ولتاژ معلوم.
+\item $\phi_q$: میدان سه‌بعدی قطره‌ها و بار القایی روی دیواره‌ها.
+\item تابع گرین شکاف، میدان همسایه‌ها و تصویرهای رسانا را هم‌زمان محاسبه می‌کند.
+\end{itemize}
+\takeaway{بار فضایی همین قطره‌های گسسته است؛ نیروی مستقیم خود قطره حذف می‌شود.}
+\source{\engx{Griffiths [8]; Jackson [9]}}
+\end{frame}
+
+% 6. Charging
+\begin{frame}{تشکیل قطره، بار و مقیاس‌های پایداری}
+\[
+ R^3=\frac{3D_j^2U}{16f},
+ \qquad
+ \tau_e=\frac{\epsilon_l}{\sigma_l},
+ \qquad
+ q_R=8\pi\sqrt{\epsilon_0\gamma R^3}.
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item رابطهٔ شعاع از بقای حجم و یک قطرهٔ اصلی در هر دوره به دست می‌آید.
+\item $\tau_e=7.97\,\mathrm{ns}$ از دورهٔ تحریک $10\,\mu\mathrm{s}$ کوتاه‌تر است.
+\item برای بار فرضی $0.45\,\mathrm{pC}$، نسبت $(q/q_R)^2=0.0176$ است.
+\end{itemize}
+\takeaway{حد ریلی، پایداری قطرهٔ رسانای منزوی را می‌سنجد.}
+\source{\engx{Rayleigh, 1882 [6]; project configuration}}
+\end{frame}
+
+% 7. Jet and EHD
+\begin{frame}{شکست جت: ناپایداری ریلی–پلاتو}
+\headline{رشد خطی اختلال محور‌متقارن در جت بی‌بار و بی‌لزج}
+\[
+ \omega^2=\frac{\gamma}{\rho_l A^3}\,
+ s(1-s^2)\frac{I_1(s)}{I_0(s)},\qquad s=kA .
+\]
+\begin{itemize}\setlength\itemsep{7pt}
+\item در بازهٔ $0<kA<1$، اختلال محوری رشد می‌کند.
+\item مد تحمیلی مرجع $kA=0.698$ نزدیک بیشینهٔ نرخ رشد است.
+\item دامنهٔ اولیه و دینامیک غیرخطی در طول شکست و تشکیل ماهواره مؤثرند.
+\end{itemize}
+\source{\engx{Rayleigh, 1878 [5]}}
+\end{frame}
+
+\begin{frame}{تنش الکتریکی در مدل تیلور–ملچر}
+\headline{مدل دی‌الکتریک نشتی، بار و تنش روی مرز مایع و گاز را توصیف می‌کند}
+\[
+ \mathbf T_e=\epsilon
+ \left(\mathbf E\mathbf E-\frac{1}{2}E^2\mathbf I\right),
+ \qquad q_s=[\epsilon\mathbf E]\cdot\mathbf n.
+\]
+\begin{itemize}\setlength\itemsep{7pt}
+\item جهش تنش هیدرودینامیکی و ماکسول با فشار موئینگی موازنه می‌شود.
+\item بار سطحی و میدان مماسی می‌توانند گردش داخلی و تغییر شکل ایجاد کنند.
+\item در مدل پرواز، قطره کروی و نیروی میدان خارجی در مرتبهٔ تک‌قطبی است.
+\end{itemize}
+\source{\engx{Melcher and Taylor, 1969 [7]; Saville, 1997 [10]}}
+\end{frame}
+
+% 8. Motion
+\begin{frame}{معادلهٔ حرکت قطره}
+\[
+m\dot{\mathbf v}_i
+=q_i\mathbf E_0+\mathbf F_{\mathrm{pairs+images}}
++\mathbf F_{\mathrm{drag}}-mg_0\mathbf e_y
+\]
+\[
+\mathbf F_{\mathrm{drag}}
+=-\tfrac12\rho_g C_D \pi R^2
+|\mathbf v-\mathbf u_g|(\mathbf v-\mathbf u_g),
+\quad
+C_D=\frac{24}{Re}\left(1+0.15Re^{0.687}\right).
+\]
+\begin{itemize}\setlength\itemsep{5pt}
+\item میدان لبه و برهم‌کنش قطره‌ها هر دو مؤلفهٔ حرکت را تغییر می‌دهند.
+\item در نقطهٔ کار، $Re\simeq90$ است و درگ استوکس یک حالت مرجع تحلیلی است.
+\end{itemize}
+\takeaway{کندشدن محوری، زمان مواجهه با میدان و در نتیجه انحراف را افزایش می‌دهد.}
+\end{frame}
+
+% 9. analytic
+\begin{frame}{رابطهٔ تحلیلی برای میدان یکنواخت}
+\headline{حالت بدون درگ، با طول صفحهٔ $L=b-a$ و هدف $S>b$}
+\[
+ y(S)=\frac{q\Delta V}{mg}
+       \frac{L\,[S-(a+b)/2]}{U^2}
+       -\frac{g_0 S^2}{2U^2}.
+\]
+\begin{itemize}\setlength\itemsep{8pt}
+\item انحراف الکتریکی تقریباً متناسب با $q/m$ و $\Delta V$ است.
+\item با جرم ثابت، بخش الکتریکی با $U^{-2}$ کاهش می‌یابد.
+\item جملهٔ نخست انحراف داخل صفحات و مسیر پس از خروج را شامل می‌شود.
+\end{itemize}
+\source{این رابطه مرجع تحلیلی صحت‌سنجی مسیر است.}
+\end{frame}
+
+\begin{frame}{رابطهٔ تحلیلی با درگ خطی}
+\headline{درگ استوکس در گاز ساکن؛ زمان رسیدن به فاصلهٔ $x$}
+\[
+T_x=-\frac{1}{\beta_0}\ln\!\left(1-\frac{\beta_0x}{U}\right),
+\quad
+\beta_0=\frac{9\mu_g}{2\rho_lR^2},
+\quad
+H(t)=\frac{t_+}{\beta_0}-\frac{1-e^{-\beta_0t_+}}{\beta_0^2}.
+\]
+\[
+y(S)=\frac{q\Delta V}{mg}\left[H(T_S-T_a)-H(T_S-T_b)\right]-g_0H(T_S).
+\]
+\begin{itemize}\setlength\itemsep{4pt}
+\item $t_+=\max(t,0)$ و شرط رسیدن به صفحهٔ هدف $\beta_0S<U$ است.
+\item حل عددی مسیر با این رابطه و حد بدون درگ مقایسه می‌شود.
+\end{itemize}
+\end{frame}
+
+% 10. Method
+\section{روش شبیه‌سازی}
+\begin{frame}{زنجیرهٔ محاسبات}
+\begin{enumerate}\setlength\itemsep{6pt}
+\item حل لاپلاس دوبعدی روی شبکهٔ تفاضل محدود.
+\item محاسبهٔ گرادیان پتانسیل و درون‌یابی میدان در مرکز قطره.
+\item انتگرال‌گیری مسیر تک‌قطره تا صفحهٔ هدف.
+\item افزودن قطار قطره‌ها، نیروی کولنی و تصویرهای رسانا.
+\item پیمایش پارامترها، مقایسه با حل تحلیلی و مونت‌کارلو.
+\end{enumerate}
+\takeaway{شبکهٔ مرجع میدان $25\mic$ است؛ گام زمانی قطار $2.5\,\mu\mathrm{s}$.}
+\source{\engx{Python / SciPy; model.py and study.py}}
+\end{frame}
+
+% 11. params
+\begin{frame}{پارامترهای نقطهٔ کار}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}p{.40\linewidth}p{.42\linewidth}@{}}
+\toprule
+\textbf{پارامتر} & \textbf{مقدار مرجع}\\
+\midrule
+قطر نازل / سرعت / فرکانس & $40\mic \;/\;18\,\mathrm{m\,s^{-1}}\;/\;100\,\mathrm{kHz}$\\
+شعاع / جرم قطره & $37.80\mic \quad 2.262\times10^{-10}\,\mathrm{kg}$\\
+بار قطره / ولتاژ صفحات & $0.45\,\mathrm{pC}\;/\;1.8\,\mathrm{kV}$\\
+فاصله / طول صفحات / هدف & $4\;/\;6\;/\;15\,\mathrm{mm}$\\
+کشش سطحی / چگالی مرکب & $0.038\,\mathrm{N\,m^{-1}}\;/\;1000\,\mathrm{kg\,m^{-3}}$\\
+\bottomrule
+\end{tabular}
+\vspace{3mm}
+\begin{flushright}\small\color{muted}مقادیر، مفروضات طراحی و کمیت‌های مشتق‌شده‌اند.\end{flushright}
+\end{frame}
+
+% 12. Field
+\section{نتایج و بحث}
+\begin{frame}{میدان لبه: بزرگ در محل، محدود در انحراف کل}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.44\textwidth}
+\begin{itemize}\setlength\itemsep{7pt}
+\item میدان در مرکز بخش فعال $441.9\,\mathrm{kV/m}$ است.
+\item میدان پیش از آغاز صفحه نیز غیرصفر است.
+\item سهم لبه‌های ورودی و خروجی در بخشی از مسیر یکدیگر را جبران می‌کنند.
+\end{itemize}
+\end{column}
+\begin{column}{.53\textwidth}
+\figurepanel{01_field.pdf}
+\source{شکل ۱ پروژه: حل میدان تفاضل محدود}
+\end{column}
+\end{columns}
+\takeaway{با درگ یکسان، مدل میدان یکنواخت انحراف را $1.75\mic$ بیشتر پیش‌بینی می‌کند.}
+\end{frame}
+
+% 13. flight
+\begin{frame}{مسیر قطره و اثر درگ}
+\figurepanel[.87\linewidth]{02_flight.pdf}
+\takeaway{میدان عددی: بدون درگ $161.21\mic$ و با درگ $183.42\mic$؛ زمان پرواز به $0.928\,\mathrm{ms}$ افزایش می‌یابد.}
+\source{شکل ۲ پروژه: مسیر زمانی و مقایسهٔ نیروها}
+\end{frame}
+
+% 14. voltage
+\begin{frame}{حساسیت به ولتاژ، بار و سرعت}
+\figurepanel[.88\linewidth]{03_sweep.pdf}
+\takeaway{در $1.8\,\mathrm{kV}$ انحراف $183.44\mic$ است؛ حساسیت موضعی سرعت با شعاع ثابت حدود $-2.06$ است.}
+\source{شکل ۳ پروژه: پیمایش مستقل سرعت و بار به جرم}
+\end{frame}
+
+% 15. train
+\begin{frame}{بار فضایی و الگوی باردارسازی}
+\figurepanel[.88\linewidth]{04_train.pdf}
+\takeaway{الگوی \engx{1100} بیشینهٔ خطا را از $2.76$ به $1.74\mic$ کاهش و خطای \engx{RMS} قطره‌های باردار را از $0.83$ به $1.40\mic$ افزایش داد.}
+\source{شکل ۴ پروژه: قطار ۲۵تایی، نسبت به پرواز منفردِ هم‌بار}
+\end{frame}
+
+% 16. UQ
+\begin{frame}{عدم‌قطعیت ورودی‌ها و پراکندگی نقطهٔ چاپ}
+\figurepanel[.88\linewidth]{05_uncertainty.pdf}
+\takeaway{در $2048$ نمونهٔ مستقل، بازهٔ مرکزی $95\%$ برابر $147.23$ تا $228.36\mic$ است.}
+\source{شکل ۵ پروژه: تلرانس‌های مفروض ورودی و همبستگی رتبه‌ای}
+\end{frame}
+
+% 17. Stability
+\begin{frame}{پایداری جت و قطره}
+\figurepanel[.88\linewidth]{06_stability.pdf}
+\takeaway{مد تحریک نزدیک بیشینهٔ رشد خطی و بار قطره پایین‌تر از حد ریلی کرهٔ منزوی است.}
+\source{شکل ۶ پروژه: ستون بی‌بار و حد بار کرهٔ رسانا}
+\end{frame}
+
+% 18. Verification
+\section{اعتبارسنجی و محدودیت‌ها}
+\begin{frame}{صحت‌سنجی عددی و مقایسه با دادهٔ منتشرشده}
+\figurepanel[.88\linewidth]{07_verification.pdf}
+\takeaway{قطر حاصل از بقای حجم $124.43\mic$ و قطر اندازه‌گیری‌شده $125\mic$ است [۳].}
+\source{شکل ۷: همگرایی شبکه. مقایسهٔ تجربی فقط برای قطر است [۳].}
+\end{frame}
+
+% 19 limitations
+\begin{frame}{دامنهٔ اعتبار و منابع خطا}
+\begin{itemize}\setlength\itemsep{7pt}
+\item قطره کروی و بار خالص آن ثابت فرض شده است.
+\item جریان گاز و دنبالهٔ آیرودینامیکی قطار حل نشده‌اند.
+\item شکست غیرخطی، قطره‌های ماهواره‌ای و دوقطبی القایی محاسبه نشده‌اند.
+\item شکل و شرایط مرزی الکترودها و موقعیت صفحهٔ هدف مفروض‌اند.
+\end{itemize}
+\takeaway{اندازه‌گیری بار، سرعت، میدان و محل برخورد در یک سر چاپ، آزمون بعدی مدل است.}
+\end{frame}
+
+% 20 conclusion
+\section{نتیجه‌گیری و بازتولید}
+\begin{frame}{نتیجه‌گیری}
+\begin{itemize}\setlength\itemsep{8pt}
+\item در هندسهٔ مرجع، درگ از راه تغییر زمان پرواز، اثری بزرگ‌تر از اصلاح میدان لبه دارد.
+\item بار فضایی، خطای نقاط ابتدا و انتهای قطار را تغییر می‌دهد.
+\item انتخاب الگوی شارژ به معیار بیشینه یا \engx{RMS} خطا وابسته است.
+\item سرعت اولیه، در تلرانس‌های فرض‌شده، مهم‌ترین همبستگی را با مکان فرود دارد.
+\end{itemize}
+\takeaway{مقدارهای عددی به هندسه، قانون درگ و توزیع ورودی‌های این مثال وابسته‌اند.}
+\end{frame}
+
+% 21 reproducibility
+\begin{frame}{بستهٔ محاسباتی و بازتولید}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\headline{اجزای بسته}
+\begin{itemize}\setlength\itemsep{6pt}
+\item کد حل میدان، مسیر، قطار و مونت‌کارلو.
+\item جدول‌های \engx{CSV}، میدان عددی و هفت شکل.
+\item دو شبیه‌ساز انیمیشنی مرورگری.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\headline{اجرای عددی}
+\vspace{2mm}
+\begin{flushleft}
+\engx{\ttfamily\fontsize{11}{17}\selectfont
+python src/study.py\\
+python src/figures.py\\
+python src/check.py}
+\end{flushleft}
+\vspace{3mm}
+\small خروجی‌ها و تنظیمات در \engx{results/} و \engx{config/} قرار دارند.
+\end{column}
+\end{columns}
+\vspace{3mm}
+\source{\engx{\href{https://github.com/mardacpir/CIJ-EHD}{github.com/mardacpir/CIJ-EHD}}}
+\end{frame}
+
+% 22 sources
+\section{منابع}
+\begin{frame}{منابع منتخب}
+\begin{latin}\fontsize{9.2}{15}\selectfont
+[1] R. G. Sweet, “High frequency recording with electrostatically deflected ink jets,” \emph{Rev. Sci. Instrum.}, 1965. \href{https://doi.org/10.1063/1.1719502}{doi:10.1063/1.1719502}.\\[2pt]
+[2] G. L. Fillmore, W. L. Buehner and D. L. West, “Drop charging and deflection in an electrostatic ink jet printer,” \emph{IBM J. Res. Dev.}, 1977. \href{https://doi.org/10.1147/rd.211.0037}{doi:10.1147/rd.211.0037}.\\[2pt]
+[3] M. Ikegawa et al., “Ink-particle flight simulation for continuous inkjet type printer,” \emph{NIP30}, 2014, pp. 176–180. \href{https://doi.org/10.2352/ISSN.2169-4451.2014.30.1.art00043_1}{DOI}.\\[2pt]
+[4] M. Ikegawa et al., “Ink-particle simulation for continuous inkjet type printer,” \emph{NIP31}, 2015, pp. 13–18. \href{https://doi.org/10.2352/ISSN.2169-4451.2015.31.1.art00006_1}{DOI}.\\[2pt]
+[5] Lord Rayleigh, “On the instability of jets,” 1878. \href{https://doi.org/10.1112/plms/s1-10.1.4}{doi:10.1112/plms/s1-10.1.4}.
+\end{latin}
+\end{frame}
+
+% 23 sources
+\begin{frame}{منابع منتخب}
+\begin{latin}\fontsize{9.2}{15}\selectfont
+[6] Lord Rayleigh, “On the equilibrium of liquid conducting masses charged with electricity,” 1882. \href{https://doi.org/10.1080/14786448208628425}{doi:10.1080/14786448208628425}.\\[2pt]
+[7] J. R. Melcher and G. I. Taylor, “Electrohydrodynamics: A review of the role of interfacial shear stresses,” \emph{Annu. Rev. Fluid Mech.}, 1969. \href{https://doi.org/10.1146/annurev.fl.01.010169.000551}{DOI}.\\[2pt]
+[8] D. J. Griffiths, \emph{Introduction to Electrodynamics}, 4th ed., Pearson, 2013.\\[2pt]
+[9] J. D. Jackson, \emph{Classical Electrodynamics}, 3rd ed., Wiley, 1999.\\[2pt]
+[10] D. A. Saville, “Electrohydrodynamics: The Taylor–Melcher leaky dielectric model,” 1997. \href{https://doi.org/10.1146/annurev.fluid.29.1.27}{DOI}.\\[2pt]
+[11] I. M. Hutchings and G. D. Martin, eds., \emph{Inkjet Technology for Digital Fabrication}, Wiley, 2012. \href{https://doi.org/10.1002/9781118452943}{DOI}.
+\end{latin}
+\end{frame}
+\end{document}
